@@ -1,53 +1,67 @@
 /* Reset */
 * {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
 
-body {
-  font-family: Arial, sans-serif;
-  line-height: 1.6;
-  padding: 20px;
-  color: #222;
-
+/* HEADER SECTION */
+header#abc {
+    position: relative;
+    width: 100%;
+    height: 350px;           
+    overflow: hidden;       
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
 }
 
-/* Header + Nav */
-header {
-  background: #333;
-  color: #fff;
-  padding: 20px;
-  text-align: center;
+#video-background {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;        
+    transform: translate(-50%, -50%);
+    z-index: -1;              
+}
+
+header#abc div {
+    text-align: center;
+    z-index: 1;              
 }
 
 nav ul {
-  list-style: none;
-  margin-top: 10px;
+    list-style: none;
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    margin-top: 10px;
 }
 
-nav li {
-  display: inline-block;
-  margin: 0 10px;
+nav ul li a {
+    text-decoration: none;
+    color: white;
+    font-size: 18px;
+    font-weight: bold;
 }
 
-nav a {
-  color: #fff;
-  text-decoration: none;
+nav ul li a:hover {
+    color: #00eaff;
 }
 
-/* Sections */
 section {
-  margin: 40px 0;
+    padding: 40px;
+    font-family: Arial;
 }
 
-/* Projects */
-.project img {
-  width: 300px;
-  border-radius: 10px;
+#project img {
+    display: block;
+    margin-top: 20px;
+    border-radius: 8px;
 }
-
-/* Form */
 form {
   display: flex;
   flex-direction: column;
@@ -67,7 +81,6 @@ form textarea {
   border: 1px solid #888;
 }
 
-/* Buttons */
 button {
   background: #333;
   color: #fff;
@@ -79,8 +92,34 @@ button:hover {
   background: #555;
 }
 
-/* Footer */
 footer {
   text-align: center;
   margin-top: 50px;
+}
+/* Hamburger */
+#hamburger {
+    display: none;
+    font-size: 30px;
+    cursor: pointer;
+    padding: 10px;
+}
+
+/* Hide menu on mobile */
+@media (max-width: 768px) {
+    nav ul {
+        display: none;
+        flex-direction: column;
+        background: rgba(0,0,0,0.7);
+        padding: 20px;
+        border-radius: 8px;
+    }
+
+    nav ul.show-menu {
+        display: flex;
+    }
+
+    #hamburger {
+        display: block;
+        color: white;
+    }
 }

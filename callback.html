@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        //A call back function is a function that is passed as an arguement to an another function
+        function greet(name,callback){
+            console.log('Hello'+name)
+            callback()
+        }
+
+        function sayBye(){
+            console.log('Good Bye')
+        }
+        greet('Jordan',sayBye)
+
+        function eat(callabck){
+            console.log('Eating food..')
+            callback()
+        }
+        function wash(){
+            console.log('Washing dishes...')
+        }
+        eat(wash) 
+    </script>
+
+</body>
+</html>
